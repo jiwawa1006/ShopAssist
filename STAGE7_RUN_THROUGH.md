@@ -49,12 +49,12 @@ The UI was opened from the isolated clean copy with no `settings.local.toml`; it
 
 ## Live model evaluation
 
-The live Stage 6 evaluation is separate from the deterministic demo. It used the configured `gpt-5.6-luna` generator and `gpt-6-luna` judge. Set `OPENAI_API_KEY` in the shell and run the commands documented in `DESIGN.md` to repeat it. The checked CLI demo above used `RuleMock`; its output must not be reported as a live-model result.
+The live Stage 6 evaluation is separate from the deterministic demo. The latest run, `stage6_post_fail_closed_live`, used the configured `gpt-5.6-luna` generator and `gpt-6-luna` judge after the fail-closed metadata fix. Its results are in [STAGE6_RESULTS.md](STAGE6_RESULTS.md); the detailed outputs are local under `runs/`. Set `OPENAI_API_KEY` in the shell and use the commands in `DESIGN.md` to run another evaluation. The CLI walkthrough above uses `RuleMock`; its output is not a live-model result.
 
 ## Known limits after the run-through
 
-- Human-review columns in the Stage 6 worksheet contain AI-assisted annotations and are labelled as such. A separate human reviewer still needs to verify them; LLM-only has only three distinct expected-answer responses in the sample.
-- Stage 6 metrics were generated before the current fail-closed metadata fix. Repeat the live evaluation before presenting those values as measurements of this code version.
+- The existing review worksheet contains AI-assisted annotations from the earlier `stage6_main` run. It is not an independent human review of the latest evaluation.
+- Judge-human agreement has not been measured, and judge-call token/cost totals were not saved.
 - Judge-call token/cost totals were not saved, so the existing cost field is not total API spend.
 - The six ablations have one run apiece; their differences are descriptive, not reliable causal estimates.
 - Tickets are local simulations. The app does not query live orders, execute refunds, or contact staff.

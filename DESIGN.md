@@ -893,7 +893,7 @@ Stage 6 使用 78 題凍結評估集、gpt-5.6-luna 生成器、gpt-6-luna 評�
 
 ### Limitations
 
-除以下設計限制外，Stage 6 也確認：LLM-only 在三次主實驗中只有 3 個不同的預期回答題產生有效答案，另有一筆預期拒答卻輸出空白 `ANSWERED` 的紀錄。其 20 筆 review worksheet 以 16 筆錯誤拒答補足，不能視為 20 筆回答品質樣本。Worksheet 已填 AI 輔助評估並標明 reviewer type，但不是獨立人工複核，不能計算人類與 Judge 的一致率。已存成本欄位只包含生成器呼叫，未記錄 Judge token/cost，不能當作總 API 花費。每組消融只跑一次，差異僅供描述，不能推論穩定因果效果。
+除以下設計限制外，Stage 6 也確認：舊版 `stage6_main` 的 LLM-only worksheet 只有 3 個不同的預期回答題產生有效答案，另有一筆預期拒答卻輸出空白 `ANSWERED` 的紀錄。A/B 缺少或格式錯誤的 `can_answer` 時現已改為 fail-closed；最新主實驗已在修正後重跑。舊 worksheet 的 60 筆 AI 輔助評估不是最新實驗的獨立人工複核，不能計算人類與 Judge 的一致率。最新實驗未儲存 Judge token/cost，已存成本不能當作總 API 花費。每組消融只跑一次，差異僅供描述，不能推論穩定因果效果。
 
 下列限制在設計階段已經可以預見，且仍適用：
 

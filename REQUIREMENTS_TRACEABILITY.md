@@ -46,4 +46,4 @@ This map connects the requirements in `DESIGN.md` to automated tests and observe
 - The LLM-only review sample contains only three distinct answered examples for expected-answer questions; it does not meet a strict target of 20 such answers.
 - Complete a manual UI pass for the handoff button and initial disclosure before presenting the UI as fully acceptance-tested.
 - Stage 6 run outputs are local and ignored by Git. Preserve or export the needed result artifacts if the project is moved to a clean machine.
-- This checkout currently has zero tracked files and no commits. Create the initial repository baseline before relying on Git history or adding milestone tags.
+- The local `main` branch matched `origin/main` when the repository was checked; the README and this documentation cleanup are the current local changes.

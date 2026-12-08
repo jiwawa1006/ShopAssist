@@ -61,5 +61,5 @@ Across the three C repeats there were 68 action-error rows. The most frequent ca
 - The worksheet `runs/stage6_main/manual_review_sample.csv` belongs to the earlier run. It contains 60 AI-assisted assessments marked `AI-assisted review (Codex; not human)`; it is not an independent human review of this rerun. A separate human reviewer still needs to validate current-run samples before reporting judge-human agreement.
 - The current run uses the fail-closed metadata correction and all 702 records completed without generation errors.
 - Per-question cost fields currently account for generator calls; judge-call token usage and cost were not stored in the completed run. Do not present the saved cost values as total API spend.
-- No `m5-done` tag was created: this checkout has no committed baseline (zero tracked files and no commits), and Stage 6 still awaits human review.
+- No `m5-done` milestone tag was created; the source is now tracked in the connected GitHub repository.
 - Stage 7 run-through, How to Run/Limitations, and requirements traceability are documented in [STAGE7_RUN_THROUGH.md](STAGE7_RUN_THROUGH.md) and [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md). The outstanding review item is independent human verification; the AI-assisted worksheet is not a substitute.
