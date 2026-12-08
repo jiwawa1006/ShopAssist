@@ -1,6 +1,6 @@
 import json
 
-from shopassist.generation import META_TAG, build_user_prompt, parse_response, prompt_fingerprint
+from shopassist.generation import build_user_prompt, parse_response, prompt_fingerprint
 from shopassist.types import Chunk, Hit
 
 

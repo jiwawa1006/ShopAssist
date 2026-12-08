@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import re
-from typing import Callable
+from collections.abc import Callable
+from dataclasses import dataclass
 
 from .redact import find_sensitive
 from .types import HandoffReason, Route
-
 
 CLARIFY_QUESTION = (
     "為了判斷是否符合退貨條件，請告訴我：①商品是哪天收到的？"

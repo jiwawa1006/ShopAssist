@@ -1,5 +1,5 @@
-from shopassist.app import append_redacted_turn, show_handoff_button, status_label
 from shopassist.agent import Result
+from shopassist.app import append_redacted_turn, show_handoff_button, status_label
 
 
 def test_handoff_button_only_hidden_after_handoff():

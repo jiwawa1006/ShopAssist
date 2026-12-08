@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import hashlib
-from pathlib import Path
 import re
+from pathlib import Path
 from typing import Any
 
 import yaml
 
 from .types import Chunk
-
 
 REQUIRED_FIELDS = (
     "doc_id",
@@ -95,5 +94,5 @@ def kb_fingerprint(chunks: list[Chunk]) -> str:
     """Hash chunk IDs, versions, and body text in their supplied order."""
     digest = hashlib.sha256()
     for chunk in chunks:
-        digest.update(f"{chunk.chunk_id}|{chunk.version}|{chunk.text}\n".encode("utf-8"))
+        digest.update(f"{chunk.chunk_id}|{chunk.version}|{chunk.text}\n".encode())
     return digest.hexdigest()

@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
+from collections.abc import Callable
 from dataclasses import asdict
 from datetime import datetime
-import json
 from pathlib import Path
-import subprocess
-from typing import Any, Callable
+from typing import Any
 from zoneinfo import ZoneInfo
 
 from ..generation import prompt_fingerprint
@@ -187,7 +188,7 @@ def run_evaluation(
                 try:
                     result = agent.answer(question.query)
                     row = _record_from_result(result, question, retriever)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001 - record row failure and continue the run
                     row = {"question_id": question.question_id, "variant": variant, "query": redact(question.query), "status": "ABSTAIN", "answer": "", "error": f"{type(exc).__name__}: {exc}", "model": "rule_based", "input_tokens": 0, "output_tokens": 0, "cost": 0.0, "latency_ms": 0.0, "retrieval": [], "cited": [], "citation_valid": None, "claims_supported": None, "key_facts_supported_ratio": None}
                 _append_jsonl(path, row)
             current = _latest_rows(path)

@@ -12,10 +12,11 @@ except ImportError:  # pragma: no cover - used only in a minimal installation
 
 _PUNCTUATION = re.compile(r"[\s\W_]+", flags=re.UNICODE)
 _FALLBACK_TOKEN = re.compile(r"[\u3400-\u9fff]+|[a-zA-Z0-9]+")
-STOP_WORDS = set(
-    "的 了 嗎 呢 吧 啊 是 在 有 和 與 或 請問 請 我 你 您 可以 能 能否 要 會 "
-    "什麼 怎麼 如何 一個 這個 那個 是否 幾 如何 想 問 請問一下".split()
-)
+STOP_WORDS = {
+    "的", "了", "嗎", "呢", "吧", "啊", "是", "在", "有", "和", "與", "或", "請問",
+    "請", "我", "你", "您", "可以", "能", "能否", "要", "會", "什麼", "怎麼", "如何",
+    "一個", "這個", "那個", "是否", "幾", "想", "問", "請問一下",
+}
 
 
 def setup_jieba(big_dict_path: str | None = None, user_dict_path: str | None = None) -> None:

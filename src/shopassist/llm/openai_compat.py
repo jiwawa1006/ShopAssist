@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -21,8 +21,8 @@ def _retry_after(response: Any) -> float | None:
         try:
             retry_at = parsedate_to_datetime(str(value))
             if retry_at.tzinfo is None:
-                retry_at = retry_at.replace(tzinfo=timezone.utc)
-            return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+                retry_at = retry_at.replace(tzinfo=UTC)
+            return max(0.0, (retry_at - datetime.now(UTC)).total_seconds())
         except (TypeError, ValueError, OverflowError):
             return None
 
@@ -91,10 +91,13 @@ class OpenAICompatProvider:
 
     def complete(self, system: str, user: str, *, max_tokens: int = 800) -> LLMResponse:
         try:
-            request = dict(
-                model=self.model,
-                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-            )
+            request = {
+                "model": self.model,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+            }
             if self.send_temperature:
                 request["temperature"] = 0
             if self.reasoning_effort is not None:

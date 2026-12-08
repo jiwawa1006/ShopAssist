@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 from shopassist import fixed
@@ -91,14 +90,14 @@ def main() -> None:
 
     try:
         retriever = _cached_retriever(st, mode, top_k)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - show setup failures inside the UI
         st.error(f"知識庫或搜尋服務無法載入：{exc}")
         return
     if retriever.fallback_reason:
         st.warning(f"Embedding model 無法使用，已退回 BM25 搜尋。原因：{retriever.fallback_reason}")
     try:
         llm = make_provider(generator)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - show provider failures inside the UI
         st.error(f"語言模型尚未就緒：{exc}。可先選擇 mock，或設定對應的 API 金鑰環境變數。")
         return
 

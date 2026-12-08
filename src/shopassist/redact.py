@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 
-
 SECRET_LABEL = re.compile(r"(?i)(CVV2?|CVC|安全碼|驗證碼|密碼)(\s*[:：是為]?\s*)([A-Za-z0-9]{3,})")
 CARD = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
 TW_ID = re.compile(r"(?<![A-Za-z0-9])[A-Z][12]\d{8}(?![A-Za-z0-9])", re.IGNORECASE)

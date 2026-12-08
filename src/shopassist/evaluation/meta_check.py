@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import random
+from pathlib import Path
 from typing import Any
 
-from ..generation import SYSTEM_PROMPT, build_user_prompt, parse_response, prompt_fingerprint
+from ..generation import (
+    SYSTEM_PROMPT,
+    build_user_prompt,
+    parse_response,
+    prompt_fingerprint,
+)
 from ..llm.base import LLMProvider
 from ..redact import redact
 from ..retriever import HybridRetriever
@@ -50,7 +55,7 @@ def check_meta_parse(
                 "possible_truncation": finish_reason in {"length", "max_tokens"} or response.output_tokens >= max_tokens or not meta.parsed,
                 "error": None,
             })
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - persist each provider failure in the report
             error_text = str(exc).lower()
             rows.append({
                 "question_id": question.question_id, "parsed": False, "can_answer": None,

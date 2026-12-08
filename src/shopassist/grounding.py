@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import re
+from dataclasses import dataclass, field
 
 from .generation import Meta
 from .types import Hit
-
 
 CN_DIGIT = {"零": 0, "一": 1, "二": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 NUMBER_UNIT = re.compile(r"([零一二兩三四五六七八九十百千萬]+)(?=\s*(?:個工作天|工作天|日|天|週|周|小時|個月|年|元|塊|%|％|折))")

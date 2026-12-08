@@ -5,7 +5,7 @@ from shopassist.agent import Agent, Switches
 from shopassist.gates import Thresholds
 from shopassist.handoff import TicketStore
 from shopassist.kb_loader import load_kb
-from shopassist.llm.base import LLMError, LLMResponse
+from shopassist.llm.base import LLMError
 from shopassist.llm.mock import RuleMock, ScriptedMock
 from shopassist.retriever import HybridRetriever
 from shopassist.types import Status

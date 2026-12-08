@@ -39,7 +39,7 @@ class CachedEmbedder:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
     def _path(self, text: str) -> Path:
-        key = hashlib.sha256(f"{self.model_name}\n{text}".encode("utf-8")).hexdigest()
+        key = hashlib.sha256(f"{self.model_name}\n{text}".encode()).hexdigest()
         return self.cache_dir / f"{key}.npy"
 
     def encode(self, texts: list[str]) -> np.ndarray:

@@ -7,7 +7,6 @@ import random
 from pathlib import Path
 from typing import Any
 
-from ..types import Status
 from .dataset import QuestionSet
 from .metrics import STATUS_ACTION, fact_supported
 

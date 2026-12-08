@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
-from dataclasses import dataclass
 import html
 import json
 import re
+from collections.abc import Iterable
+from dataclasses import dataclass
 
 from .base import LLMError, LLMResponse
 

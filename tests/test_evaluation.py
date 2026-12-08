@@ -1,20 +1,34 @@
 import csv
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
 
 import pytest
 
 from shopassist.agent import Agent, Result
 from shopassist.evaluation.analysis import error_analysis, paired_bootstrap_hypotheses
-from shopassist.evaluation.dataset import DatasetError, FIELDS, Question, QuestionSet, load_questions
-from shopassist.evaluation.judge import RuleJudgeMock, assert_judge_differs, judge_record
+from shopassist.evaluation.dataset import (
+    FIELDS,
+    DatasetError,
+    Question,
+    QuestionSet,
+    load_questions,
+)
+from shopassist.evaluation.judge import (
+    RuleJudgeMock,
+    assert_judge_differs,
+    judge_record,
+)
 from shopassist.evaluation.meta_check import check_meta_parse
-from shopassist.evaluation.metrics import aggregate_repeats, compute_metrics, fact_supported
+from shopassist.evaluation.metrics import (
+    aggregate_repeats,
+    compute_metrics,
+    fact_supported,
+)
 from shopassist.evaluation.runner import latest_ok_ids, make_run_config, run_evaluation
 from shopassist.evaluation.tuning import tune_questions
 from shopassist.handoff import TicketStore
 from shopassist.kb_loader import load_kb
-from shopassist.llm.base import LLMError, LLMResponse
+from shopassist.llm.base import LLMError
 from shopassist.llm.mock import RuleMock, ScriptedMock
 from shopassist.retriever import HybridRetriever
 from shopassist.types import Status
@@ -182,7 +196,10 @@ def test_fr14_resume_retries_only_latest_error(tmp_path):
     retriever = HybridRetriever(load_kb("kb"), mode="bm25", k=2)
     failed, calls = set(), []
     factory = lambda _: _FailOnceAgent(failed, calls)
-    options = dict(run_config={"provider": "mock", "model": "m", "retriever_mode": "bm25", "question_set_sha256": "fixture-sha"}, retriever=retriever)
+    options = {
+        "run_config": {"provider": "mock", "model": "m", "retriever_mode": "bm25", "question_set_sha256": "fixture-sha"},
+        "retriever": retriever,
+    }
     run_evaluation(questions, ["A_llm_only"], 1, factory, tmp_path / "run", **options)
     assert latest_ok_ids(tmp_path / "run/A_llm_only/repeat_1.jsonl") == {"Q002"}
     run_evaluation(questions, ["A_llm_only"], 1, factory, tmp_path / "run", **options)
@@ -274,10 +291,13 @@ def test_nfr07_runner_retries_null_judgment_on_resume(tmp_path):
     ])
     judge_config = {"provider": "mock", "model": "judge-model", "family": "judge"}
     generator_config = {"provider": "mock", "model": "generator-model", "family": "generator"}
-    options = dict(
-        run_config={"provider": "mock", "model": "generator-model", "judge_model": "judge-model", "retriever_mode": "bm25", "question_set_sha256": "fixture-sha"},
-        judge=judge, generator_config=generator_config, judge_config=judge_config, retriever=retriever,
-    )
+    options = {
+        "run_config": {"provider": "mock", "model": "generator-model", "judge_model": "judge-model", "retriever_mode": "bm25", "question_set_sha256": "fixture-sha"},
+        "judge": judge,
+        "generator_config": generator_config,
+        "judge_config": judge_config,
+        "retriever": retriever,
+    }
     run_evaluation(questions, ["A_llm_only"], 1, agent_factory, tmp_path / "judge-run", **options)
     first = (tmp_path / "judge-run/judgments.jsonl").read_text(encoding="utf-8").splitlines()
     assert json.loads(first[-1])["verdict"] is None

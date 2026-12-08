@@ -10,7 +10,6 @@ from typing import Any
 
 from shopassist.evaluation.dataset import load_questions
 
-
 VARIANTS = ("A_llm_only", "B_rag_basic", "C_shopassist")
 TARGET_PER_VARIANT = 20
 FIELDS = (

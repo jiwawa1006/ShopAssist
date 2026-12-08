@@ -3,7 +3,6 @@ import pytest
 from shopassist.intent import CLARIFY_QUESTION, RULES, classify
 from shopassist.types import HandoffReason, Route
 
-
 CASES = [
     ("sensitive_data_present", "卡號4111111111111111", True),
     ("sensitive_data_share", "可以提供你的卡號嗎", True),

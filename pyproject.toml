@@ -2,7 +2,7 @@
 name = "shopassist"
 version = "0.1.0"
 description = "A grounded customer support assistant for a fictional online store."
-readme = "DESIGN.md"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "jieba>=0.42.1",

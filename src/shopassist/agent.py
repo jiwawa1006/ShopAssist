@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import time
-from typing import Any
+from dataclasses import dataclass, field
+from typing import Any, ClassVar
 
 from . import fixed
-from .gates import GateResult, Thresholds, score_gate
-from .generation import SYSTEM_PROMPT, build_user_prompt, parse_response
-from .generation import HANDOFF_SYSTEM_PROMPT
-from .handoff import TicketStore, handoff_message, summarize
+from .gates import Thresholds, score_gate
+from .generation import (
+    HANDOFF_SYSTEM_PROMPT,
+    SYSTEM_PROMPT,
+    build_user_prompt,
+    parse_response,
+)
 from .grounding import GroundingResult, grounding_check
+from .handoff import TicketStore, handoff_message, summarize
 from .intent import Intent, classify
 from .llm.base import LLMError, LLMProvider
 from .redact import redact
@@ -56,7 +60,9 @@ class Result:
 class Agent:
     """Run LLM-only, basic RAG, or guarded ShopAssist answer flow."""
 
-    VARIANTS = {"A_llm_only", "B_rag_basic", "C_shopassist"}
+    VARIANTS: ClassVar[frozenset[str]] = frozenset(
+        {"A_llm_only", "B_rag_basic", "C_shopassist"}
+    )
 
     def __init__(
         self,
@@ -192,7 +198,7 @@ class Agent:
             hits = retrieval.hits
             gate = score_gate(retrieval, self.thresholds)
             result.gate = {"passed": gate.passed, "verdict": gate.verdict, **gate.signals}
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - preserve handoff if retrieval fails
             result.error = f"handoff retrieval failed: {exc}"
 
         note = ""

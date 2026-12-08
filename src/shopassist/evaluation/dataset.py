@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import csv
 import hashlib
-from pathlib import Path
 import re
-
+from dataclasses import dataclass
+from pathlib import Path
 
 FIELDS = (
     "question_id", "query", "category", "expected_action", "expected_answer",

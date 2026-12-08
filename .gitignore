@@ -6,3 +6,8 @@ tickets/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+dist/
+build/
+*.egg-info/
+.ruff_cache/
+.coverage

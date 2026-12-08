@@ -6,8 +6,7 @@ import json
 import re
 from typing import Any
 
-from ..llm.base import LLMError, LLMProvider
-from ..llm.base import LLMResponse
+from ..llm.base import LLMError, LLMProvider, LLMResponse
 from ..redact import redact
 from .dataset import Question
 
@@ -44,7 +43,7 @@ def judge_record(provider: LLMProvider, question: Question, record: dict[str, An
         match = JSON_OBJECT.search(response.text)
         parsed = json.loads(match.group(0)) if match else None
         if not isinstance(parsed, dict):
-            raise ValueError("judge reply did not contain JSON")
+            raise ValueError("judge reply did not contain JSON")  # noqa: TRY004 - malformed payload is invalid data
         verdict = parsed.get("verdict")
         grounded = parsed.get("grounded")
         if verdict not in {"correct", "partial", "incorrect"} or not isinstance(grounded, bool):
@@ -92,7 +91,7 @@ class RuleJudgeMock:
             grounded = all(fact_supported(fact, cited_text) for fact in supported)
             unsupported = [fact for fact in facts if fact not in supported]
             result = {"verdict": verdict, "grounded": grounded, "unsupported_claims": unsupported, "reason": f"逐項檢查 {len(facts)} 個 key_facts，其中 {len(supported)} 項在回答中出現。"}
-        except Exception:
+        except Exception:  # noqa: BLE001 - malformed mock input should not stop evaluation
             result = {"verdict": "incorrect", "grounded": False, "unsupported_claims": [], "reason": "評審資料無法解析。"}
         return LLMResponse(json.dumps(result, ensure_ascii=False), model=self.model)
 

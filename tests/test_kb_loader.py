@@ -4,7 +4,6 @@ import pytest
 
 from shopassist.kb_loader import KBError, kb_fingerprint, load_kb
 
-
 DOC = """---
 doc_id: sample
 title: 範例

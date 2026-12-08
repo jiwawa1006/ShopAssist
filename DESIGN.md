@@ -869,13 +869,13 @@ uv run python -m shopassist.cli demo --mode hybrid
 uv run python -m shopassist.cli eval \
   --questions data/eval_78.csv \
   --variants A_llm_only B_rag_basic C_shopassist \
-  --repeats 3 --judge --mode hybrid --top-k 5 --run-id stage6_main
+  --repeats 3 --judge --mode hybrid --top-k 5 --run-id stage6_new_run
 uv run python -m shopassist.cli analyze \
-  --questions data/eval_78.csv --run-dir runs/stage6_main \
-  --out runs/stage6_analysis.json
+  --questions data/eval_78.csv --run-dir runs/stage6_new_run \
+  --out runs/stage6_new_run/analysis.json
 ```
 
-同一個 `--run-id` 可續跑未完成的結果；若要改模型、問題集或元件開關，請使用新的 run ID。`config/settings.local.toml` 是本機設定，已排除於版本控制。
+`stage6_new_run` 是範例名稱；每次全新實驗請選一個尚未使用的 run ID，同一 ID 只用於續跑未完成的實驗。若要改模型、問題集或元件開關，也請使用新的 run ID。`config/settings.local.toml` 是本機設定，已排除於版本控制。
 
 ## Results
 

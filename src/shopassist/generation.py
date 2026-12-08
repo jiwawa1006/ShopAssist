@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import hashlib
 import json
 import re
+from dataclasses import dataclass, field
 
 from .types import Hit
-
 
 META_TAG = "<<ANSWER_META>>"
 INLINE_CITE = re.compile(r"\[([a-z0-9_]+#s\d{2})\]")

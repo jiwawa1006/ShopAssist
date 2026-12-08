@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 import numpy as np
 from rank_bm25 import BM25Okapi
 
@@ -13,7 +15,7 @@ from .types import Chunk, Hit, Retrieval
 class HybridRetriever:
     """Retrieve knowledge chunks and expose lexical/dense component scores."""
 
-    MODES = {"hybrid", "bm25", "dense"}
+    MODES: ClassVar[frozenset[str]] = frozenset({"hybrid", "bm25", "dense"})
 
     def __init__(
         self,
@@ -51,7 +53,7 @@ class HybridRetriever:
                 if np.any(norms == 0):
                     raise ValueError("Embedding vectors must be non-zero")
                 self.matrix = matrix / norms[:, None]
-            except Exception as exc:  # NFR-09: preserve service with lexical retrieval
+            except Exception as exc:  # noqa: BLE001 - NFR-09 falls back on any model failure
                 self.mode = "bm25"
                 self.fallback_reason = f"embedding unavailable: {type(exc).__name__}: {exc}"
                 self.embedder = None
