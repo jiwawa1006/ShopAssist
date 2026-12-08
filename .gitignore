@@ -1,0 +1,8 @@
+config/settings.local.toml
+runs/
+tickets/
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

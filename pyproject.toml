@@ -1,0 +1,40 @@
+[project]
+name = "shopassist"
+version = "0.1.0"
+description = "A grounded customer support assistant for a fictional online store."
+readme = "DESIGN.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jieba>=0.42.1",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+    "streamlit>=1.38",
+    "openai>=1.40",
+    "anthropic>=0.34",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+# PyTorch's last Intel macOS wheel is 2.2.2; pin a compatible Sentence Transformers
+# release and NumPy 1.x there. Other platforms use the regular current dependency.
+embeddings = [
+    "torch==2.2.2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sentence-transformers==3.4.1; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "numpy<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sentence-transformers>=3.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shopassist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

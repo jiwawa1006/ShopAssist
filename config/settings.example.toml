@@ -1,0 +1,49 @@
+[generator]
+provider = "mock"
+model = "mock-1"
+family = "mock"
+base_url = ""
+api_key_env = "GEN_API_KEY"
+temperature = 0
+send_temperature = true
+reasoning_effort = "none"
+max_tokens = 800
+max_tokens_parameter = "max_completion_tokens"
+max_retries = 4
+base_delay = 1.0
+min_interval = 0.5
+timeout_seconds = 60
+price_in_per_1k = 0.0
+price_out_per_1k = 0.0
+
+[judge]
+provider = "mock"
+model = "mock-judge"
+family = "mock-judge"
+api_key_env = "JUDGE_API_KEY"
+temperature = 0
+send_temperature = true
+reasoning_effort = "none"
+max_retries = 4
+base_delay = 1.0
+min_interval = 0.5
+timeout_seconds = 60
+
+[retrieval]
+mode = "hybrid"
+top_k = 5
+rrf_c = 60
+
+[thresholds]
+# Stage 5 development-only tuning; dev SHA-256 is recorded in runs/tune_stage5_dense/tune_config.json.
+dense_hi = 0.65
+dense_lo = 0.55
+coverage_min = 0.60
+
+[switches]
+intent_rules = true
+score_gate = true
+sufficiency_gate = true
+grounding_check = true
+handoff_note = true
+missing_meta_abstains = true
